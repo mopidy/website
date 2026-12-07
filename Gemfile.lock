@@ -172,7 +172,7 @@ DEPENDENCIES
   jekyll-sitemap
 
 RUBY VERSION
-   ruby 3.3.4p94
+  ruby 4.0.10
 
 BUNDLED WITH
-   2.5.11
+  4.0.20

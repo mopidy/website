@@ -15,6 +15,7 @@ exclude:
   - vendor/ruby/
 
 title: Mopidy
+url: https://mopidy.com
 description: The extensible music server
 
 plugins:

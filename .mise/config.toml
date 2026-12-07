@@ -8,12 +8,27 @@ idiomatic_version_file_enable_tools = ["ruby"]
 description = "Install the gems in Gemfile.lock"
 run = "bundle install"
 
+[tasks."build:css"]
+description = "Build the Tailwind CSS"
+run = "tailwindcss -i media/css/tailwind.src.css -o media/css/tailwind.css --minify"
+
 [tasks.build]
 description = "Build the site into _site/"
-depends = ["install"]
+depends = ["install", "build:css"]
 run = "bundle exec jekyll build --strict_front_matter"
 
 [tasks.serve]
 description = "Serve the site at http://127.0.0.1:4000/ and rebuild it on changes"
-depends = ["install"]
+depends = ["serve:*"]
+
+[tasks."serve:css"]
+description = "Build the Tailwind CSS when the templates change"
+depends = ["build:css"]
+# Without "always", Tailwind stops watching when stdin closes, which mise does
+# for tasks that run in parallel.
+run = "tailwindcss -i media/css/tailwind.src.css -o media/css/tailwind.css --watch=always"
+
+[tasks."serve:jekyll"]
+description = "Serve the site and rebuild it on changes"
+depends = ["install", "build:css"]
 run = "bundle exec jekyll serve --strict_front_matter"

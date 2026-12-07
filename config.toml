@@ -1,0 +1,15 @@
+base_url = "https://mopidy.com"
+title = "Mopidy"
+description = "The extensible music server"
+compile_sass = false
+build_search_index = false
+generate_feeds = true
+# jekyll-feed published the feed at /feed.xml, so keep it there for the
+# subscribers. Zola renders it with templates/feed.xml.
+feed_filenames = ["feed.xml"]
+
+[markdown]
+smart_punctuation = true
+
+[extra]
+image = "/media/images/hannah-troupe-wL_w5t_OKtI-unsplash-1900x1200.jpg"

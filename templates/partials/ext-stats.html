@@ -1,0 +1,162 @@
+<div class="not-prose overflow-hidden rounded-xl border border-border bg-surface">
+  {% if ext.logo %}
+    <div class="flex items-center justify-center border-b border-border px-5 py-7">
+      <img class="h-20 w-auto max-w-full object-contain" src="{{ ext.logo }}" alt="">
+    </div>
+  {% endif %}
+
+  <div class="space-y-4 px-5 py-4">
+
+    {% if repo_url or dist.pypi %}
+      <h5 class="mb-1 text-xs font-medium tracking-wide text-fg-muted uppercase">Popularity</h5>
+      <div class="flex flex-wrap gap-1">
+        {% if repo_url %}
+          {% if repo_host == "github" %}
+            {% set stars_url = repo_url ~ "/stargazers" %}
+            {% set stars_badge = "https://img.shields.io/github/stars/" ~ repo_path ~ "?label=GitHub%20stars&style=flat-square" %}
+          {% elif repo_host == "gitlab" %}
+            {% set stars_url = repo_url ~ "/-/starrers" %}
+            {% set stars_badge = "https://img.shields.io/gitlab/stars/" ~ repo_path ~ "?label=GitLab%20stars&style=flat-square" ~ gitlab_url_param %}
+          {% elif repo_host == "codeberg" %}
+            {% set stars_url = repo_url ~ "/stars" %}
+            {% set stars_badge = "https://img.shields.io/gitea/stars/" ~ repo_path ~ "?gitea_url=https%3A%2F%2Fcodeberg.org&label=Codeberg%20stars&style=flat-square" %}
+          {% endif %}
+          <a href="{{ stars_url }}">
+            <img alt="{{ repo_host_label }} stars" src="{{ stars_badge }}" />
+          </a>
+        {% endif %}
+        {% if dist.pypi %}
+          <a href="https://pypi.org/project/{{ dist.pypi }}">
+            <img
+              alt="PyPI - Downloads"
+              src="https://img.shields.io/pypi/dm/{{ dist.pypi }}?label=PyPI%20downloads&amp;style=flat-square"
+            />
+          </a>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% if dist.pypi %}
+      <h5 class="mb-1 text-xs font-medium tracking-wide text-fg-muted uppercase">PyPI</h5>
+      <div class="flex flex-wrap gap-1">
+        <a href="https://pypi.org/project/{{ dist.pypi }}">
+          <img
+            alt="PyPI - Package version"
+            src="https://img.shields.io/pypi/v/{{ dist.pypi }}?label=Package%20version&amp;style=flat-square"
+          />
+        </a>
+        <a href="https://pypi.org/project/{{ dist.pypi }}">
+          {% if dev.pep621 and repo_host == "github" %}
+            {% set toml_url = ("https://raw.githubusercontent.com/" ~ repo_path ~ "/HEAD/pyproject.toml") | urlencode_strict %}
+            <img
+              alt="Python support"
+              src="https://img.shields.io/python/required-version-toml?tomlFilePath={{ toml_url }}&amp;label=Python%20support&amp;style=flat-square"
+            />
+          {% else %}
+            <img
+              alt="PyPI - Python support"
+              src="https://img.shields.io/pypi/pyversions/{{ dist.pypi }}?label=Python%20support&amp;style=flat-square"
+            />
+          {% endif %}
+        </a>
+      </div>
+    {% endif %}
+
+    {% if dist.pypi %}
+      <h5 class="mb-1 text-xs font-medium tracking-wide text-fg-muted uppercase">License</h5>
+      <div class="flex flex-wrap gap-1">
+        <a href="https://pypi.org/project/{{ dist.pypi }}">
+          <img
+            alt="PyPI - License"
+            src="https://img.shields.io/pypi/l/{{ dist.pypi }}?label=&amp;style=flat-square"
+          />
+        </a>
+      </div>
+    {% endif %}
+
+    {% if repo_url %}
+      <h5 class="mb-1 text-xs font-medium tracking-wide text-fg-muted uppercase">Project stats</h5>
+      <div class="flex flex-wrap gap-1">
+        {% if repo_host == "github" %}
+            {% set issues_url = repo_url ~ "/issues" %}
+            {% set issues_badge = "https://img.shields.io/github/issues/" ~ repo_path ~ "?label=Issues&style=flat-square" %}
+            {% set prs_url = repo_url ~ "/pulls" %}
+            {% set prs_label = "Pull requests" %}
+            {% set prs_badge = "https://img.shields.io/github/issues-pr/" ~ repo_path ~ "?label=Pull%20requests&style=flat-square" %}
+          {% elif repo_host == "gitlab" %}
+            {% set issues_url = repo_url ~ "/-/issues" %}
+            {% set issues_badge = "https://img.shields.io/gitlab/issues/open/" ~ repo_path ~ "?label=Issues&style=flat-square" ~ gitlab_url_param %}
+            {% set prs_url = repo_url ~ "/-/merge_requests" %}
+            {% set prs_label = "Merge requests" %}
+            {% set prs_badge = "https://img.shields.io/gitlab/merge-requests/open/" ~ repo_path ~ "?label=Merge%20requests&style=flat-square" ~ gitlab_url_param %}
+          {% elif repo_host == "codeberg" %}
+            {% set issues_url = repo_url ~ "/issues" %}
+            {% set issues_badge = "https://img.shields.io/gitea/issues/open/" ~ repo_path ~ "?gitea_url=https%3A%2F%2Fcodeberg.org&label=Issues&style=flat-square" %}
+            {% set prs_url = repo_url ~ "/pulls" %}
+            {% set prs_label = "Pull requests" %}
+            {% set prs_badge = "https://img.shields.io/gitea/pull-requests/open/" ~ repo_path ~ "?gitea_url=https%3A%2F%2Fcodeberg.org&label=Pull%20requests&style=flat-square" %}
+        {% endif %}
+        <a href="{{ issues_url }}">
+          <img alt="Issues" src="{{ issues_badge }}" />
+        </a>
+        <a href="{{ prs_url }}">
+          <img alt="{{ prs_label }}" src="{{ prs_badge }}" />
+        </a>
+      </div>
+    {% endif %}
+
+    {% if repo_host == "github" %}
+      {% if dev.github_actions or dev.circleci or dev.travisci or dev.codecov or dev.coveralls %}
+        <h5 class="mb-1 text-xs font-medium tracking-wide text-fg-muted uppercase">Quality metrics</h5>
+        <div class="flex flex-wrap gap-1">
+          {% if dev.github_actions %}
+            {% if dev.github_actions is map and dev.github_actions.workflow %}
+              {% set workflow = dev.github_actions.workflow %}
+            {% else %}
+              {% set workflow = "ci.yml" %}
+            {% endif %}
+            <a href="https://github.com/{{ dev.github }}/actions/workflows/{{ workflow }}">
+              <img
+                alt="GitHub Actions build status"
+                src="https://img.shields.io/github/actions/workflow/status/{{ dev.github }}/{{ workflow }}?label=GitHub Actions build&amp;style=flat-square"
+              />
+            </a>
+          {% endif %}
+          {% if dev.circleci %}
+            <a href="https://circleci.com/gh/{{ dev.github }}">
+              <img
+                alt="CircleCI build status"
+                src="https://img.shields.io/circleci/build/gh/{{ dev.github }}?label=CircleCI build&amp;style=flat-square"
+              />
+            </a>
+          {% endif %}
+          {% if dev.travisci %}
+            <a href="https://travis-ci.org/{{ dev.github }}">
+              <img
+                alt="CircleCI build status"
+                src="https://img.shields.io/travis/{{ dev.github }}?label=Travis CI build&amp;style=flat-square"
+              />
+            </a>
+          {% endif %}
+          {% if dev.codecov %}
+            <a href="https://codecov.io/gh/{{ dev.github }}">
+              <img
+                alt="Codecov test coverage"
+                src="https://img.shields.io/codecov/c/gh/{{ dev.github }}?label=Test coverage&amp;style=flat-square"
+              />
+            </a>
+          {% endif %}
+          {% if dev.coveralls %}
+            <a href="https://coveralls.io/r/{{ dev.github }}">
+              <img
+                alt="Coveralls test coverage"
+                src="https://img.shields.io/coveralls/github/{{ dev.github }}?label=Test coverage&amp;style=flat-square"
+              />
+            </a>
+          {% endif %}
+        </div>
+      {% endif %}
+    {% endif %}
+
+  </div>
+</div>

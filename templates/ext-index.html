@@ -1,0 +1,63 @@
+{% extends "default.html" %}
+
+{% block content %}
+{% set compat_data = load_data(path="data/compat.toml") %}
+
+<main class="mx-auto w-full max-w-6xl px-6 py-12">
+
+  <nav class="mb-4 flex gap-2 text-sm text-fg-muted">
+    <a href="/" class="text-accent hover:underline">Home</a>
+    <span>/</span>
+    <span>Extensions</span>
+  </nav>
+
+  <h1 class="text-4xl font-bold tracking-tight text-fg-strong">Extensions</h1>
+  <p class="mt-1 text-xl text-fg-muted">
+    Extend Mopidy with additional music sources, audio mixers, control
+    planes, web clients, and more.
+  </p>
+
+  <section class="pt-14">
+    <h2 class="text-2xl font-semibold text-fg-strong">Backends</h2>
+    <p class="mt-1 text-fg-muted">Add additional music sources.</p>
+    {% set exts = [p for p in section.pages if p.extra.type == "backend"] %}
+    <div class="mt-6">
+      {{<ext_cards exts={exts} only="supported" compat={compat_data} />}}
+      {{<ext_cards exts={exts} only="other" compat={compat_data} />}}
+    </div>
+  </section>
+
+  <section class="pt-14">
+    <h2 class="text-2xl font-semibold text-fg-strong">Web clients</h2>
+    <p class="mt-1 text-fg-muted">Serve web-based players with Mopidy's builtin web server.</p>
+    {% set exts = [p for p in section.pages if p.extra.type == "web"] %}
+    <div class="mt-6">
+      {{<ext_cards exts={exts} only="supported" compat={compat_data} />}}
+      {{<ext_cards exts={exts} only="other" compat={compat_data} />}}
+    </div>
+  </section>
+
+  <section class="pt-14">
+    <h2 class="text-2xl font-semibold text-fg-strong">Frontends</h2>
+    <p class="mt-1 text-fg-muted">Add control planes for user interfaces or event listeners.</p>
+    {% set exts = [p for p in section.pages if p.extra.type == "frontend"] %}
+    <div class="mt-6">
+      {{<ext_cards exts={exts} only="supported" compat={compat_data} />}}
+      {{<ext_cards exts={exts} only="other" compat={compat_data} />}}
+    </div>
+  </section>
+
+  <section class="pt-14">
+    <h2 class="text-2xl font-semibold text-fg-strong">Mixers</h2>
+    <p class="mt-1 text-fg-muted">Alternative ways to control volume and muting.</p>
+    {% set exts = [p for p in section.pages if p.extra.type == "mixer"] %}
+    <div class="mt-6">
+      {{<ext_cards exts={exts} only="supported" compat={compat_data} />}}
+      {{<ext_cards exts={exts} only="other" compat={compat_data} />}}
+    </div>
+  </section>
+
+</main>
+
+{% include "partials/ext-footer.html" %}
+{% endblock content %}

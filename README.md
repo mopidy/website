@@ -9,16 +9,23 @@ Docs](https://readthedocs.org/).
 
 ## Running locally
 
-You need [mise](https://mise.jdx.dev/). It installs the Ruby version in the
-`Gemfile`. To serve the site at <http://127.0.0.1:4000/>, and rebuild it when
-files change:
+You need [mise](https://mise.jdx.dev/). It installs [Zola](https://www.getzola.org/),
+which builds the site, and Tailwind CSS. To serve the site at
+<http://127.0.0.1:1111/>, and rebuild it when files change:
 
 ```sh
 mise trust
 mise run serve
 ```
 
-To build the site into `_site/`, run `mise run build`.
+To build the site into `public/`, run `mise run build`.
+
+
+## Blog posts
+
+The blog posts are in `content/blog/`. Name the file after the publishing date
+and the slug, for example `2026-04-25-mopidy-4.0.md`, and set `path` in the
+front matter to `blog/YYYY/MM/DD/<slug>`, like the existing posts do.
 
 
 ## Deploying changes
@@ -35,80 +42,85 @@ This extension registry is a community effort, and will never be complete
 without your help.
 
 To add or update an extension, use the existing extension definitions in the
-`_ext/` directory for inspiration. Submit your update as a pull request on
+`content/ext/` directory for inspiration. Submit your update as a pull request on
 this repo.
 
 The source files for the Mopidy extension registry can be found in the
-`_ext/` directory. Any related images are in the `media/ext/` directory.
+`content/ext/` directory. Any related images are in the `static/media/ext/`
+directory.
 
-The "front matter" part of the extension definitions is a YAML data structure
-with the following fields:
+The "front matter" part of the extension definitions is a TOML data structure
+between `+++` lines. All fields except `title` go in the `[extra]` table:
 
-``` yaml
+``` toml
 ### Required fields:
 
-title: Mopidy-Foo               # Name of extension
-type: backend                   # One of "backend"/"frontend"/"mixer"/"web"
+title = "mopidy-foo"            # Name of extension
+
+[extra]
+type = "backend"                # One of "backend"/"frontend"/"mixer"/"web"
 
 ### Optional fields:
 
-dev:                            # Development related fields
-  # Pick one of github/gitlab/codeberg as the source repo:
-  github: mopidy/mopidy-foo         # GitHub repo (github.com)
-  gitlab: mopidy/mopidy-foo         # or GitLab repo on gitlab.com,
-                                    # or use the object form below for a
-                                    # self-hosted GitLab instance:
-  gitlab:
-    instance: https://gitlab.example.com  # GitLab instance URL
-    repo: group/mopidy-foo                # Path within the instance
-  codeberg: mopidy/mopidy-foo       # or Codeberg repo (codeberg.org)
-  github_actions: true              # Whether using GitHub Actions; defaults
+logo = "/media/ext/foo.png"     # Logo, e.g. of the music service
+images = ["/media/ext/foo.jpg"] # List of images of the extension in use
+service = "FooBar"              # Name of the upstream service if any.
+
+[extra.dev]                     # Development related fields
+# Pick one of github/gitlab/codeberg as the source repo:
+github = "mopidy/mopidy-foo"        # GitHub repo (github.com)
+gitlab = "mopidy/mopidy-foo"        # or GitLab repo on gitlab.com,
+                                    # or use the table form below for a
+                                    # self-hosted GitLab instance
+codeberg = "mopidy/mopidy-foo"      # or Codeberg repo (codeberg.org)
+github_actions = true               # Whether using GitHub Actions; defaults
                                     # to a `ci.yml` workflow. GitHub-only.
                                     # For a different workflow filename, use
-                                    # the object form below:
-  github_actions:
-    workflow: tests.yml                 # Workflow filename
-  pep621: true                      # Read Python support from pyproject.toml's
+                                    # the table form below.
+pep621 = true                       # Read Python support from pyproject.toml's
                                     # `requires-python` (PEP 621) instead of
                                     # PyPI Trove classifiers. GitHub-only.
-  circleci: true                    # Whether using CircleCI. GitHub-only.
-  travisci: false                   # Whether using Travis CI. GitHub-only.
-  codecov: true                     # Whether using Codecov code coverage.
+circleci = true                     # Whether using CircleCI. GitHub-only.
+travisci = false                    # Whether using Travis CI. GitHub-only.
+codecov = true                      # Whether using Codecov code coverage.
                                     # GitHub-only.
-  coveralls: false                  # Whether using Coveralls code coverage.
+coveralls = false                   # Whether using Coveralls code coverage.
                                     # GitHub-only.
 
-dist:                           # Distribution related fields:
-  pypi: mopidy-foo                  # PyPI package name
-  apt-debian: mopidy-foo            # Debian/Ubuntu package name
-  apt-mopidy: mopidy-foo            # apt.mopidy.com package name
-  arch-aur: mopidy-foo              # Arch Linux AUR package name
-  fedora: mopidy-foo                # Fedora package name
-  rpmfusion: mopidy-foo             # RPM Fusion package name
-  homebrew:
-    tap: mopidy/mopidy              # Homebrew tap name
-    formula: mopidy-foo             # Homebrew formula name in above tap
+[extra.dev.gitlab]              # Self-hosted GitLab instance
+instance = "https://gitlab.example.com"  # GitLab instance URL
+repo = "group/mopidy-foo"                # Path within the instance
 
-logo: /media/ext/foo.png        # Logo, e.g. of the music service
+[extra.dev.github_actions]      # GitHub Actions with another workflow
+workflow = "tests.yml"              # Workflow filename
 
-images:                         # List of images of the extension in use
-  - /media/ext/foo.jpg
+[extra.dist]                    # Distribution related fields:
+pypi = "mopidy-foo"                 # PyPI package name
+apt-debian = "mopidy-foo"           # Debian/Ubuntu package name
+apt-mopidy = "mopidy-foo"           # apt.mopidy.com package name
+arch-aur = "mopidy-foo"             # Arch Linux AUR package name
+fedora = "mopidy-foo"               # Fedora package name
+rpmfusion = "free/mopidy-foo"       # RPM Fusion repo and package name
 
-service: FooBar                 # Name of the upstream service if any.
+[extra.dist.homebrew]
+tap = "mopidy/mopidy"               # Homebrew tap name
+formula = "mopidy-foo"              # Homebrew formula name in above tap
 
-oauth:                          # OAuth integration for services that require tokens:
-  endpoint: https://example.com     # Redirection endpoint to start OAuth flow
-  origin: https://example.org       # Origin of callback page at end of OAuth flow
+[extra.oauth]                   # OAuth integration for services that require tokens:
+endpoint = "https://example.com"    # Redirection endpoint to start OAuth flow
+origin = "https://example.org"      # Origin of callback page at end of OAuth flow
                                     # Defaults to endpoint's origin if not set
-  button:                           # Styling for auth button
-    style: background: ...              # Inline CSS to apply to button.
-    logo:
-      url:                              # URL to logo to use
-      style:                            # Inline CSS to apply to logo.
-  config:                           # One or more config sections to fill with data
-    section_name:                       # Name of the config section
-     - config_field                     # Config field name
-  note: Extra markdown info...      # Optional text adding more info
+note = "Extra markdown info..."     # Optional text adding more info
+
+[extra.oauth.button]            # Styling for auth button
+style = "background: ..."           # Inline CSS to apply to button.
+
+[extra.oauth.button.logo]
+url = "..."                         # URL to logo to use
+style = "..."                       # Inline CSS to apply to logo.
+
+[extra.oauth.config]            # One or more config sections to fill with data
+section_name = ["config_field"]     # Config section name and field names
 ```
 
 ### OAuth authentication

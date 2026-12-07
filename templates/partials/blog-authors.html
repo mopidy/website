@@ -1,0 +1,31 @@
+<div class="rounded-xl border border-border bg-surface px-5 py-4">
+
+  <h3 class="mb-3 text-xs font-medium tracking-wide text-fg-muted uppercase">Contributors</h3>
+
+  <ul class="space-y-4">
+    {% set all_authors = load_data(path="data/authors.toml") %}
+    {% for author_name in post.authors %}
+      {% set author = all_authors[author_name] %}
+      <li class="flex items-center gap-3">
+        <span class="h-12 w-12 shrink-0 overflow-hidden rounded-full border border-border">
+          <img class="avatar" alt="{{ author.github }}" width="48" height="48"
+               src="https://avatars.githubusercontent.com/{{ author.github }}?v=3&amp;s=48"
+               srcset="https://avatars.githubusercontent.com/{{ author.github }}?v=3&amp;s=96 2x, https://avatars.githubusercontent.com/{{ author.github }}?v=3&amp;s=144 3x">
+        </span>
+        <span class="author vcard min-w-0">
+          <span class="block font-semibold text-fg-strong">{{ author_name }}</span>
+          <span class="fn block text-sm text-fg-muted">{{ author.name }}</span>
+          {% if author.github %}
+            <a class="url mt-1 inline-flex items-center gap-1 text-xs text-fg-muted hover:text-accent"
+               href="https://github.com/{{ author.github }}">
+              <span class="h-3.5 w-3.5 bg-current"
+                    style="mask: url(https://unpkg.com/simple-icons@latest/icons/github.svg) center / contain no-repeat"></span>
+              {{ author.github }}
+            </a>
+          {% endif %}
+        </span>
+      </li>
+    {% endfor %}
+  </ul>
+
+</div>

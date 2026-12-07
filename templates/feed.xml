@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  {%- set all_authors = load_data(path="data/authors.toml") %}
+  <generator uri="https://www.getzola.org/">Zola</generator>
+  <link href="{{ feed_url | safe }}" rel="self" type="application/atom+xml"/>
+  <link href="{{ config.base_url | safe }}/" rel="alternate" type="text/html"/>
+  <updated>{{ last_updated | date(format="%Y-%m-%dT%H:%M:%S%:z") }}</updated>
+  <id>{{ feed_url | safe }}</id>
+  <title type="html">{{ config.title }}</title>
+  <subtitle>{{ config.description }}</subtitle>
+  {%- for page in pages %}
+  <entry>
+    <title type="html">{{ page.title }}</title>
+    <link href="{{ page.permalink | safe }}" rel="alternate" type="text/html" title="{{ page.title }}"/>
+    <published>{{ page.date | date(format="%Y-%m-%dT%H:%M:%S%:z") }}</published>
+    <updated>{{ (page.updated if page.updated else page.date) | date(format="%Y-%m-%dT%H:%M:%S%:z") }}</updated>
+    {#- jekyll-feed made the IDs without the trailing slash. Keep them, so
+        that feed readers do not show the old posts as new. #}
+    <id>{{ page.permalink | trim_end(pat="/") | safe }}</id>
+    <content type="html" xml:base="{{ page.permalink | safe }}">{{ page.content }}</content>
+    {%- for author_name in page.authors %}
+    <author><name>{{ all_authors[author_name].name | default(value=author_name) }}</name></author>
+    {%- endfor %}
+    {%- if page.extra.tags %}
+    {%- for tag in page.extra.tags %}
+    <category term="{{ tag }}"/>
+    {%- endfor %}
+    {%- endif %}
+    {%- if page.summary %}
+    <summary type="html">{{ page.summary }}</summary>
+    {%- endif %}
+  </entry>
+  {%- endfor %}
+</feed>

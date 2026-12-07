@@ -1,0 +1,94 @@
+{#- A grid of extension cards. `only` is "supported" for the extensions that
+    work with the current Mopidy, or "other" for the rest. -#}
+{% component ext_cards(exts, only, compat) %}
+  {%- set_global matches = [] -%}
+  {%- for ext in exts -%}
+    {%- set dist = ext.extra.dist | default(value={}) -%}
+    {%- set status = ext.extra.compat | default(value={}) | get(key=compat.current, default={}) | get(key="status", default="unknown") -%}
+    {%- set compat_ok = dist.bundled or status == "supported" -%}
+    {%- if only == "supported" and compat_ok or only == "other" and not compat_ok -%}
+      {%- set_global matches = [...matches, ext] -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if matches %}
+    {%- if only != "supported" %}
+    <h3 class="mt-10 mb-3 font-semibold text-fg-strong">
+      Not known to work with {{ compat.label }}
+    </h3>
+    {%- endif %}
+    <ul class="grid list-none grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {%- for ext in matches %}
+      {%- set dev = ext.extra.dev | default(value={}) %}
+      {%- set dist = ext.extra.dist | default(value={}) %}
+      {%- set status = ext.extra.compat | default(value={}) | get(key=compat.current, default={}) | get(key="status", default="unknown") %}
+      {%- if dist.bundled %}{% set status = "supported" %}{% endif %}
+      {%- if dev.github %}
+        {%- set repo_host = "github" %}
+        {%- set repo_path = dev.github %}
+      {%- elif dev.gitlab is map %}
+        {%- set repo_host = "gitlab" %}
+        {%- set repo_path = dev.gitlab.repo %}
+      {%- elif dev.gitlab %}
+        {%- set repo_host = "gitlab" %}
+        {%- set repo_path = dev.gitlab %}
+      {%- elif dev.codeberg %}
+        {%- set repo_host = "codeberg" %}
+        {%- set repo_path = dev.codeberg %}
+      {%- else %}
+        {%- set repo_path = "" %}
+      {%- endif %}
+      <li>
+        <a href="{{ ext.path }}"
+           class="flex h-full flex-col gap-2 rounded-xl border border-border{% if only != 'supported' %} bg-surface-muted{% endif %} p-4 transition hover:-translate-y-0.5 hover:border-accent hover:shadow-lg{% if only == 'supported' %} bg-surface{% endif %}">
+          <span class="flex h-10 items-center">
+            {%- if ext.extra.logo %}
+            <img src="{{ ext.extra.logo }}" alt=""
+                 class="h-10 w-auto max-w-full object-contain{% if only != 'supported' %} opacity-60 grayscale{% endif %}">
+            {%- endif %}
+          </span>
+          <span class="flex flex-wrap items-baseline justify-between gap-2">
+            <span class="font-semibold text-accent">{{ ext.title }}</span>
+            {%- if ext.extra.archived %}
+            {{<tag tone="danger" label="Archived" />}}
+            {%- elif status != "supported" %}
+            {{<tag tone={compat.status[status].tone} label={compat.status[status].label} />}}
+            {%- elif dist.bundled %}
+            {{<tag tone="ok" label="Bundled" />}}
+            {%- elif dev.github and dev.github is starting_with(pat="mopidy/") %}
+            {{<tag tone="info" label="First-party" />}}
+            {%- endif %}
+          </span>
+          <span class="line-clamp-3 grow text-sm leading-relaxed text-fg-muted">
+            {{- ext.content | split(pat="</p>") | first | striptags | trim | safe -}}
+          </span>
+          <span class="flex flex-wrap items-center justify-between gap-1 border-t border-border pt-2 text-xs text-fg-muted">
+            <span class="flex items-center gap-1">
+              {%- if repo_path %}
+              <span class="h-3.5 w-3.5 shrink-0 bg-current opacity-70"
+                    style="mask: url(https://unpkg.com/simple-icons@latest/icons/{{ repo_host }}.svg) center / contain no-repeat"
+                    aria-hidden="true"></span>
+              {{ repo_path | split(pat="/") | first }}
+              {%- endif -%}
+            </span>
+            <span class="text-right">
+              {%- if dist.bundled -%}
+                Comes with Mopidy
+              {%- else -%}
+                {%- set places = [] -%}
+                {%- if dist.pypi %}{% set places = [...places, "PyPI"] %}{% endif -%}
+                {%- if dist["apt-debian"] %}{% set places = [...places, "Debian"] %}{% endif -%}
+                {%- if dist["apt-mopidy"] %}{% set places = [...places, "Mopidy APT"] %}{% endif -%}
+                {%- if dist["arch-aur"] %}{% set places = [...places, "AUR"] %}{% endif -%}
+                {%- if dist.fedora %}{% set places = [...places, "Fedora"] %}{% endif -%}
+                {%- if dist.rpmfusion %}{% set places = [...places, "RPMFusion"] %}{% endif -%}
+                {%- if dist.homebrew %}{% set places = [...places, "macOS"] %}{% endif -%}
+                {{- places | join(sep=" · ") -}}
+              {%- endif -%}
+            </span>
+          </span>
+        </a>
+      </li>
+    {%- endfor %}
+    </ul>
+  {%- endif %}
+{% endcomponent ext_cards %}

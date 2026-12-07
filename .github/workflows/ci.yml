@@ -15,8 +15,8 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  jekyll:
-    name: jekyll build
+  build:
+    name: Build
     runs-on: ubuntu-26.04
     permissions:
       contents: read # Check out the repository.
@@ -43,7 +43,7 @@ jobs:
   deploy:
     name: Deploy to GitHub Pages
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: jekyll
+    needs: build
     runs-on: ubuntu-26.04
     permissions:
       pages: write # Deploy to GitHub Pages.

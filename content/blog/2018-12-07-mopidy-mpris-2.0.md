@@ -4,7 +4,7 @@ path = "blog/2018/12/07/mopidy-mpris-2.0"
 authors = ["jodal"]
 
 [extra]
-canonical_url = "https://jodal.no/2018/12/07/mopidy-mpris-2.0/"
+canonical_url = "https://jodal.dev/2018/12/07/mopidy-mpris-2.0/"
 tags = ["mopidy", "mpris", "python"]
 +++
 
@@ -37,4 +37,4 @@ For all the details, check out the
 ---
 
 *This blog post was originally published at
-[jodal.no](https://jodal.no/2018/12/07/mopidy-mpris-2.0/).*
+[jodal.dev](https://jodal.dev/2018/12/07/mopidy-mpris-2.0/).*

@@ -4,7 +4,7 @@ path = "blog/2018/12/02/4y-of-js-churn"
 authors = ["jodal"]
 
 [extra]
-canonical_url = "https://jodal.no/2018/12/02/4y-of-js-churn/"
+canonical_url = "https://jodal.dev/2018/12/02/4y-of-js-churn/"
 tags = ["mopidy", "javascript"]
 +++
 
@@ -161,4 +161,4 @@ WebAssembly, implemented in Rust, or a language yet to be designed. We'll see!
 ---
 
 *This blog post was originally published at
-[jodal.no](https://jodal.no/2018/12/02/4y-of-js-churn/).*
+[jodal.dev](https://jodal.dev/2018/12/02/4y-of-js-churn/).*

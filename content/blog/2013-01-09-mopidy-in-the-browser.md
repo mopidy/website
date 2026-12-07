@@ -4,7 +4,7 @@ path = "blog/2013/01/09/mopidy-in-the-browser"
 authors = ["jodal"]
 
 [extra]
-canonical_url = "https://jodal.no/2017/08/26/mopidy-in-the-browser/"
+canonical_url = "https://jodal.dev/2017/08/26/mopidy-in-the-browser/"
 tags = ["api", "mopidy", "python", "javascript", "web", "websocket"]
 +++
 
@@ -137,4 +137,4 @@ it.
 ---
 
 *This blog post was originally published at
-[jodal.no](https://jodal.no/2017/08/26/mopidy-in-the-browser/).*
+[jodal.dev](https://jodal.dev/2017/08/26/mopidy-in-the-browser/).*

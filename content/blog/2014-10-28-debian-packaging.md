@@ -4,7 +4,7 @@ path = "blog/2014/10/28/debian-packaging"
 authors = ["jodal"]
 
 [extra]
-canonical_url = "https://jodal.no/2014/10/28/debian-packaging/"
+canonical_url = "https://jodal.dev/2014/10/28/debian-packaging/"
 tags = ["debian", "python", "mopidy"]
 +++
 
@@ -31,4 +31,4 @@ both on systems running sysvinit and systems running systemd.
 ---
 
 *This blog post was originally published at
-[jodal.no](https://jodal.no/2014/10/28/debian-packaging/).*
+[jodal.dev](https://jodal.dev/2014/10/28/debian-packaging/).*

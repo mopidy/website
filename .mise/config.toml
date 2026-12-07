@@ -1,3 +1,7 @@
+[env]
+# Install the gems in the repo, not with the gems of other projects.
+BUNDLE_PATH = "{{config_root}}/.bundle/vendor"
+
 [settings]
 idiomatic_version_file_enable_tools = ["ruby"]
 

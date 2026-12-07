@@ -1,28 +1,18 @@
-[env]
-# Install the gems in the repo, not with the gems of other projects.
-BUNDLE_PATH = "{{config_root}}/.bundle/vendor"
-
-[settings]
-idiomatic_version_file_enable_tools = ["ruby"]
-
 [tools]
 "aqua:tailwindlabs/tailwindcss" = "4.3.5"
-
-[tasks.install]
-description = "Install the gems in Gemfile.lock"
-run = "bundle install"
+zola = "0.23.6"
 
 [tasks."build:css"]
 description = "Build the Tailwind CSS"
-run = "tailwindcss -i media/css/tailwind.src.css -o media/css/tailwind.css --minify"
+run = "tailwindcss -i styles/tailwind.css -o static/media/css/tailwind.css --minify"
 
 [tasks.build]
-description = "Build the site into _site/"
-depends = ["install", "build:css"]
-run = "bundle exec jekyll build --strict_front_matter"
+description = "Build the site into public/"
+depends = ["build:css"]
+run = "zola build"
 
 [tasks.serve]
-description = "Serve the site at http://127.0.0.1:4000/ and rebuild it on changes"
+description = "Serve the site at http://127.0.0.1:1111/ and rebuild it on changes"
 depends = ["serve:*"]
 
 [tasks."serve:css"]
@@ -30,9 +20,9 @@ description = "Build the Tailwind CSS when the templates change"
 depends = ["build:css"]
 # Without "always", Tailwind stops watching when stdin closes, which mise does
 # for tasks that run in parallel.
-run = "tailwindcss -i media/css/tailwind.src.css -o media/css/tailwind.css --watch=always"
+run = "tailwindcss -i styles/tailwind.css -o static/media/css/tailwind.css --watch=always"
 
-[tasks."serve:jekyll"]
+[tasks."serve:zola"]
 description = "Serve the site and rebuild it on changes"
-depends = ["install", "build:css"]
-run = "bundle exec jekyll serve --strict_front_matter"
+depends = ["build:css"]
+run = "zola serve"

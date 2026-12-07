@@ -1,0 +1,47 @@
+{#- The ext.html template decides when to include this. -#}
+<article class="not-prose mb-6 rounded-xl border border-border bg-tone-{{ tone }}-bg">
+  <div class="border-b border-border px-4 py-2 font-semibold text-tone-{{ tone }}-fg">
+    {{ compat_data.status[compat_status].label }}
+  </div>
+  <div class="px-4 py-3 text-sm">
+    <p>
+      {% if compat.note %}{{ compat.note | markdown(inline=true) | trim | safe }}{% endif %}
+
+      {%- if compat_status == "unreleased" %} A fix is ready, but there is no release
+          with it yet.
+      {%- elif compat_status == "in-progress" %} Work to support
+          {{ compat_data.label }} is in progress.
+      {%- elif compat_status == "unsupported" %} Use it with Mopidy 3.
+      {%- endif %}
+
+      {%- if compat.links %} See
+        {%- for url in compat.links %}
+          {%- set parts = url | split(pat="/") -%}
+          {%- set number = parts | last -%}
+          {%- set kind = parts[parts | length - 2] -%}
+          {%- if kind == "issues" -%}
+            {%- set link_text = "issue #" ~ number -%}
+          {%- elif kind == "pull" or kind == "pulls" -%}
+            {%- set link_text = "pull request #" ~ number -%}
+          {%- elif kind == "merge_requests" -%}
+            {%- set link_text = "merge request #" ~ number -%}
+          {%- else -%}
+            {%- set link_text = url -%}
+          {%- endif %} <a href="{{ url }}">{{ link_text }}</a>
+          {%- if not loop.last %},{% endif -%}
+        {%- endfor -%}.
+      {%- endif %}
+
+      {%- if compat_status == "unknown" %}
+        <a href="https://github.com/mopidy/website/issues">Tell us</a>
+        if you have used it with {{ compat_data.label }}.
+      {%- endif %}
+    </p>
+
+    {% if compat.checked %}
+      <p class="mt-2 text-xs text-fg-muted">
+        Last checked {{ compat.checked | date(format="%-d %B %Y") }}.
+      </p>
+    {% endif %}
+  </div>
+</article>

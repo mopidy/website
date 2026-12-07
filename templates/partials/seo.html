@@ -1,0 +1,75 @@
+{#- Search engine and social media tags, as jekyll-seo-tag made them. -#}
+{%- if page -%}
+  {%- set item = page -%}
+{%- else -%}
+  {%- set item = section -%}
+{%- endif -%}
+{%- if item.summary -%}
+  {%- set description = item.summary -%}
+{%- else -%}
+  {%- set description = item.content | split(pat="</p>") | first -%}
+{%- endif -%}
+{#- The text keeps the HTML entities from the Markdown output, so it is safe
+    to print without escaping. -#}
+{%- set description = description | striptags | newlines_to_br | replace(from="<br>", to=" ") | trim -%}
+{%- if not description -%}
+  {%- set description = config.description -%}
+{%- endif -%}
+{%- set url = item.extra.canonical_url | default(value=current_url) -%}
+{%- set is_article = false -%}
+{%- if item.date or item.extra.type -%}
+  {%- set is_article = true -%}
+{%- endif -%}
+{%- if item.authors -%}
+  {%- set all_authors = load_data(path="data/authors.toml") -%}
+  {%- set author = all_authors[item.authors | first].name -%}
+{%- endif -%}
+  <meta property="og:title" content="{{ item.title }}">
+{%- if author %}
+  <meta name="author" content="{{ author }}">
+{%- endif %}
+  <meta property="og:locale" content="en_US">
+  <meta name="description" content="{{ description | safe }}">
+  <meta property="og:description" content="{{ description | safe }}">
+  <link rel="canonical" href="{{ url }}">
+  <meta property="og:url" content="{{ url }}">
+  <meta property="og:site_name" content="{{ config.title }}">
+{%- if is_article %}
+  <meta property="og:type" content="article">
+{%- if item.date %}
+  <meta property="article:published_time" content="{{ item.date | date(format='%Y-%m-%dT%H:%M:%S+00:00') }}">
+{%- endif %}
+  <meta name="twitter:card" content="summary">
+{%- else %}
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="{{ get_url(path=config.extra.image) }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{ get_url(path=config.extra.image) }}">
+{%- endif %}
+  <meta name="twitter:title" content="{{ item.title }}">
+{%- if item.date %}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      {%- if author %}
+      "author": {"@type": "Person", "name": {{ author | json_encode | safe }}},
+      {%- endif %}
+      "datePublished": "{{ item.date | date(format='%Y-%m-%d') }}",
+      "description": {{ description | json_encode | safe }},
+      "headline": {{ item.title | json_encode | safe }},
+      "url": "{{ url }}"
+    }
+  </script>
+{%- elif not page and section.path == "/" %}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "description": {{ config.description | json_encode | safe }},
+      "image": "{{ get_url(path=config.extra.image) }}",
+      "name": "{{ config.title }}",
+      "url": "{{ config.base_url }}/"
+    }
+  </script>
+{%- endif -%}

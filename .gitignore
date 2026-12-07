@@ -1,4 +1,2 @@
-/.bundle/vendor/
-/.jekyll-cache/
-/_site/
-/media/css/tailwind.css
+/public/
+/static/media/css/tailwind.css

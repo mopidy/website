@@ -1,0 +1,297 @@
+{% extends "default.html" %}
+
+{% block content %}
+{% set ext = page.extra %}
+{% set dev = ext.dev | default(value={}) %}
+{% set dist = ext.dist | default(value={}) %}
+{% set compat_data = load_data(path="data/compat.toml") %}
+
+{% if dev.github %}
+  {% set repo_url = "https://github.com/" ~ dev.github %}
+  {% set repo_path = dev.github %}
+  {% set repo_host = "github" %}
+  {% set repo_host_label = "GitHub" %}
+{% elif dev.gitlab %}
+  {% if dev.gitlab is map %}
+    {% set repo_host_instance = dev.gitlab.instance | default(value="https://gitlab.com") %}
+    {% set repo_path = dev.gitlab.repo %}
+  {% else %}
+    {% set repo_host_instance = "https://gitlab.com" %}
+    {% set repo_path = dev.gitlab %}
+  {% endif %}
+  {% if repo_host_instance == "https://gitlab.com" %}
+    {% set gitlab_url_param = "" %}
+  {% else %}
+    {% set gitlab_url_param = "&gitlab_url=" ~ repo_host_instance | urlencode_strict %}
+  {% endif %}
+  {% set repo_url = repo_host_instance ~ "/" ~ repo_path %}
+  {% set repo_host = "gitlab" %}
+  {% set repo_host_label = "GitLab" %}
+{% elif dev.codeberg %}
+  {% set repo_url = "https://codeberg.org/" ~ dev.codeberg %}
+  {% set repo_path = dev.codeberg %}
+  {% set repo_host = "codeberg" %}
+  {% set repo_host_label = "Codeberg" %}
+{% endif %}
+
+{% set compat = ext.compat | default(value={}) | get(key=compat_data.current, default={}) %}
+{% set compat_status = compat | get(key="status", default="unknown") %}
+{% set tone = compat_data.status[compat_status].tone %}
+{% set compat_banner = false %}
+{% if not ext.archived and not dist.bundled %}
+  {% if compat_status != "supported" or compat.note or compat.links %}
+    {% set compat_banner = true %}
+  {% endif %}
+{% endif %}
+
+<main class="mx-auto max-w-6xl px-6 py-12">
+
+  <nav class="mb-4 flex gap-2 text-sm text-fg-muted" aria-label="Breadcrumb">
+    <a href="/" class="text-accent hover:underline">Home</a>
+    <span>/</span>
+    <a href="/ext/" class="text-accent hover:underline">Extensions</a>
+    <span>/</span>
+    <span>{{ page.title }}</span>
+  </nav>
+
+  <h1 class="text-4xl font-bold tracking-tight text-fg-strong">{{ page.title }}</h1>
+  <h2 class="mt-1 flex items-center gap-3 text-xl text-fg-muted">
+      {{ ext.type }} extension
+      {% if not compat_banner and not ext.archived and not dist.bundled %}
+        {{<tag tone={tone} label={compat_data.status[compat_status].label} />}}
+      {% endif %}
+    </h2>
+
+  <div class="mt-8 grid gap-10 lg:grid-cols-3">
+    <div class="min-w-0 lg:col-span-2">
+
+        {% if ext.archived %}
+          <article class="rounded-xl border border-border bg-tone-danger-bg">
+            <div class="border-b border-border px-4 py-2 font-semibold text-tone-danger-fg">Archived</div>
+            <div class="prose prose-sm max-w-none px-4 py-3">{{ ext.archived | markdown | safe }}</div>
+          </article>
+        {% endif %}
+
+        {% if compat_banner %}
+          {% include "partials/ext-compat.html" %}
+        {% endif %}
+
+      <div class="prose prose-lg max-w-none">
+        {{ page.content | safe }}
+      </div>
+
+        {% include "partials/ext-buttons.html" %}
+
+      <div class="prose prose-lg max-w-none">
+
+          {% if ext.images %}
+          {% for image in ext.images %}
+            <div class="overflow-hidden rounded-xl border border-border">
+              <a href="{{ image }}">
+                <img src="{{ image }}">
+              </a>
+            </div>
+          {% endfor %}
+          {% endif %}
+
+          <h2>Installation</h2>
+
+          {% if dist.bundled %}
+            <h3>Bundled with Mopidy</h3>
+            <p>
+              This extension is bundled with Mopidy itself. See
+              <a href="https://docs.mopidy.com/">Mopidy's documentation</a>
+              for how to configure the extension.
+            </p>
+          {% else %}
+            <div class="not-prose mb-4 flex gap-1 overflow-x-auto overflow-y-hidden border-b border-border" role="tablist" data-tabs>
+                {% if dist.pypi %}
+                  <button type="button" role="tab" data-tab="pypi"
+                          class="-mb-px flex shrink-0 cursor-pointer items-center gap-1.5 border-b-2 border-transparent px-3 py-2 text-sm font-medium text-fg-muted hover:text-fg-strong aria-selected:border-accent aria-selected:text-accent">
+                    <span class="h-4 w-4 bg-current"
+                          style="mask: url(https://unpkg.com/simple-icons@latest/icons/pypi.svg) center / contain no-repeat"></span>
+                    PyPI
+                  </button>
+                {% endif %}
+                {% if dist["apt-debian"] or dist["apt-mopidy"] %}
+                  <button type="button" role="tab" data-tab="debian"
+                          class="-mb-px flex shrink-0 cursor-pointer items-center gap-1.5 border-b-2 border-transparent px-3 py-2 text-sm font-medium text-fg-muted hover:text-fg-strong aria-selected:border-accent aria-selected:text-accent">
+                    <span class="h-4 w-4 bg-current"
+                          style="mask: url(https://unpkg.com/simple-icons@latest/icons/debian.svg) center / contain no-repeat"></span>
+                    Debian
+                  </button>
+                {% endif %}
+                {% if dist["arch-aur"] %}
+                  <button type="button" role="tab" data-tab="arch"
+                          class="-mb-px flex shrink-0 cursor-pointer items-center gap-1.5 border-b-2 border-transparent px-3 py-2 text-sm font-medium text-fg-muted hover:text-fg-strong aria-selected:border-accent aria-selected:text-accent">
+                    <span class="h-4 w-4 bg-current"
+                          style="mask: url(https://unpkg.com/simple-icons@latest/icons/archlinux.svg) center / contain no-repeat"></span>
+                    Arch
+                  </button>
+                {% endif %}
+                {% if dist.fedora or dist.rpmfusion %}
+                  <button type="button" role="tab" data-tab="fedora"
+                          class="-mb-px flex shrink-0 cursor-pointer items-center gap-1.5 border-b-2 border-transparent px-3 py-2 text-sm font-medium text-fg-muted hover:text-fg-strong aria-selected:border-accent aria-selected:text-accent">
+                    <span class="h-4 w-4 bg-current"
+                          style="mask: url(https://unpkg.com/simple-icons@latest/icons/fedora.svg) center / contain no-repeat"></span>
+                    Fedora
+                  </button>
+                {% endif %}
+                {% if dist.homebrew %}
+                  <button type="button" role="tab" data-tab="macos"
+                          class="-mb-px flex shrink-0 cursor-pointer items-center gap-1.5 border-b-2 border-transparent px-3 py-2 text-sm font-medium text-fg-muted hover:text-fg-strong aria-selected:border-accent aria-selected:text-accent">
+                    <span class="h-4 w-4 bg-current"
+                          style="mask: url(https://unpkg.com/simple-icons@latest/icons/apple.svg) center / contain no-repeat"></span>
+                    MacOS
+                  </button>
+                {% endif %}
+            </div>
+          {% endif %}
+
+          {% if dist.pypi %}
+            <div class="tab-panel" data-panel="pypi">
+              <p>
+                Install the <code>{{ dist.pypi }}</code> package from
+                <a href="https://pypi.org/project/{{ dist.pypi }}">PyPI</a>:
+              </p>
+              <pre class="select copy">sudo python3 -m pip install --break-system-packages {{ dist.pypi }}</pre>
+            </div>
+          {% endif %}
+
+          {% if dist["apt-debian"] or dist["apt-mopidy"] %}
+            <div class="tab-panel" hidden data-panel="debian">
+              {% if dist["apt-debian"] %}
+                <p>
+                  Install the <code>{{ dist["apt-debian"] }}</code> package from
+                  <a href="https://packages.debian.org/{{ dist["apt-debian"] }}">Debian</a> or
+                  <a href="https://packages.ubuntu.com/{{ dist["apt-debian"] }}">Ubuntu</a>:
+                </p>
+                <pre class="select copy">sudo apt install {{ dist["apt-debian"] }}</pre>
+              {% endif %}
+              {% if dist["apt-mopidy"] %}
+                {% if dist["apt-debian"] %}
+                  <h4>Mopidy's APT repository</h4>
+                  <p>
+                    Alternatively,
+                    you can install the <code>{{ dist["apt-mopidy"] }}</code>
+                    Debian package from Mopidy's APT repository,
+                    which often has newer versions than Debian/Ubuntu.
+                  </p>
+                {% else %}
+                  <p>
+                    This extension is currently not packaged in Debian/Ubuntu, but
+                    you can install the <code>{{ dist["apt-mopidy"] }}</code>
+                    Debian package from Mopidy's APT repository.
+                  </p>
+                {% endif %}
+                <p>
+                  First, follow the instructions at
+                  <a href="https://apt.mopidy.com/">apt.mopidy.com</a>
+                  on how to setup Mopidy's APT repo on your system.
+                </p>
+                <p>
+                  Then, install the <code>{{ dist["apt-mopidy"] }}</code> package:
+                </p>
+                <pre class="select copy">sudo apt install {{ dist["apt-mopidy"] }}</pre>
+              {% endif %}
+            </div>
+          {% endif %}
+
+          {% if dist["arch-aur"] %}
+            <div class="tab-panel" hidden data-panel="arch">
+              <p>
+                Install the <code>{{ dist["arch-aur"] }}</code> package from
+                <a href="https://aur.archlinux.org/packages/{{ dist["arch-aur"] }}">AUR</a>:
+              </p>
+              <pre class="select copy">yay -S {{ dist["arch-aur"] }}</pre>
+            </div>
+          {% endif %}
+
+          {% if dist.fedora %}
+            <div class="tab-panel" hidden data-panel="fedora">
+              <p>
+                Install the <code>{{ dist.fedora }}</code> package from
+                <a href="https://src.fedoraproject.org/rpms/{{ dist.fedora }}">Fedora</a>:
+              </p>
+              <pre class="select copy">dnf install {{ dist.fedora }}</pre>
+            </div>
+          {% endif %}
+
+          {% if dist.rpmfusion %}
+            {# The value is "<repo>/<package>", for example "free/mopidy-foo". #}
+            {% set parts = dist.rpmfusion | split(pat="/") %}
+            <div class="tab-panel" hidden data-panel="fedora">
+              <p>
+                Install the <code>{{ parts | last }}</code> package from
+                <a href="https://admin.rpmfusion.org/pkgdb/package/{{ dist.rpmfusion }}">RPMFusion-{{ parts | first }}</a>:
+              </p>
+              <pre class="select copy">dnf install {{ parts | last }}</pre>
+            </div>
+          {% endif %}
+
+          {% if dist.homebrew %}
+            <div class="tab-panel" hidden data-panel="macos">
+              {% set homebrew_repo = dist.homebrew.tap | replace(from="/", to="/homebrew-") %}
+              <p>
+                Install the
+                <a href="https://github.com/{{ homebrew_repo }}/blob/HEAD/Formula/{{ dist.homebrew.formula }}.rb">
+                  {{ dist.homebrew.formula }}</a>
+                formula with <a href="https://brew.sh/">Homebrew</a>:
+              </p>
+              <pre class="select copy">brew install {{ dist.homebrew.tap }}/{{ dist.homebrew.formula }}</pre>
+            </div>
+          {% endif %}
+
+          {% if repo_url and not dist.bundled %}
+            <h2>Usage</h2>
+            <p>
+              Most extensions need configuration, additional system
+              dependencies, or have other usage notes. See
+              <a href="{{ repo_url }}#readme">{{ page.title }}'s README</a>
+              before getting started.
+            </p>
+          {% endif %}
+
+          {% if ext.oauth %}
+            <div class="auth"{% if ext.oauth.origin %} data-origin="{{ ext.oauth.origin }}"{% endif %}>
+              <h2 id="authentication">Authentication</h2>
+              <p>
+                {{ page.title }} needs API access to {{ ext.service }}, to grant
+                access click the button bellow and follow the instructions.
+                Your data is <b>never</b> shared with this site.
+              </p>
+              <p>
+                <a class="not-prose auth-button inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-4 py-2 font-medium text-fg-strong no-underline hover:border-accent" href="{{ ext.oauth.endpoint }}"{% if ext.oauth.button.style %} style="{{ ext.oauth.button.style }}"{% endif %}>
+                  {% if ext.oauth.button.logo %}
+                    <span class="icon"><img src="{{ ext.oauth.button.logo.url }}"{% if ext.oauth.button.logo.style %} style="{{ ext.oauth.button.logo.style }}"{% endif %} /></span>
+                  {% endif %}
+                  <span>Authenticate Mopidy with <b>{{ ext.service }}</b></span>
+                </a>
+              </p>
+              <p>
+                After the pop up closes it will change the text below, add the following to your <code>mopidy.conf</code> file:
+              </p>
+              <p class="auth-error not-prose hidden rounded-lg border border-border bg-tone-danger-bg px-4 py-3 text-tone-danger-fg"></p>
+              {% for section_name, items in ext.oauth.config %}
+                <pre class="copy auth-config">
+[{{ section_name }}]{% for item in items %}
+{{ item }} = <b data-name="{{ item }}" class="select">The config value will appear here.</b>{% endfor %}</pre>
+              {% endfor %}
+              <p>
+                For more information see the
+                <a href="{{ repo_url }}">{{ page.title }} docs</a>.
+              </p>
+              {% if ext.oauth.note %}{{ ext.oauth.note | markdown | safe }}{% endif %}
+            </div>
+          {% endif %}
+        </div>
+
+      </div>
+    <div>
+      {% include "partials/ext-stats.html" %}
+    </div>
+    </div>
+</main>
+
+{% include "partials/ext-footer.html" %}
+{% endblock content %}

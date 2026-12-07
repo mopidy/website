@@ -1,0 +1,24 @@
+current = "mopidy4"
+label = "Mopidy 4"
+
+# `tone` is the colour of the status badge.
+
+[status.supported]
+label = "Mopidy 4"
+tone = "ok"
+
+[status.unreleased]
+label = "Mopidy 4 pending"
+tone = "warn"
+
+[status.in-progress]
+label = "Mopidy 4 in progress"
+tone = "warn"
+
+[status.unsupported]
+label = "Mopidy 3 only"
+tone = "danger"
+
+[status.unknown]
+label = "Unconfirmed"
+tone = "neutral"

@@ -3,3 +3,17 @@ idiomatic_version_file_enable_tools = ["ruby"]
 
 [tools]
 "aqua:tailwindlabs/tailwindcss" = "4.3.5"
+
+[tasks.install]
+description = "Install the gems in Gemfile.lock"
+run = "bundle install"
+
+[tasks.build]
+description = "Build the site into _site/"
+depends = ["install"]
+run = "bundle exec jekyll build --strict_front_matter"
+
+[tasks.serve]
+description = "Serve the site at http://127.0.0.1:4000/ and rebuild it on changes"
+depends = ["install"]
+run = "bundle exec jekyll serve --strict_front_matter"

@@ -9,9 +9,16 @@ Docs](https://readthedocs.org/).
 
 ## Running locally
 
-See the docs on [Testing your GitHub Pages site locally with Jekyll][1].
+You need [mise](https://mise.jdx.dev/). It installs the Ruby version in the
+`Gemfile`. To serve the site at <http://127.0.0.1:4000/>, and rebuild it when
+files change:
 
-[1]: https://help.github.com/en/articles/testing-your-github-pages-site-locally-with-jekyll
+```sh
+mise trust
+mise run serve
+```
+
+To build the site into `_site/`, run `mise run build`.
 
 
 ## Deploying changes

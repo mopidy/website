@@ -1,3 +1,5 @@
+[settings]
+idiomatic_version_file_enable_tools = ["ruby"]
+
 [tools]
 "aqua:tailwindlabs/tailwindcss" = "4.3.5"
-ruby = "3.3.4"

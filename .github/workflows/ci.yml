@@ -25,20 +25,17 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # mise reads the Ruby version from the Gemfile.
+      # mise installs the tools in .mise/config.toml, and Ruby from the
+      # version in the Gemfile.
       - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
-        with:
-          install_args: ruby
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .bundle/vendor
           key: ${{ runner.os }}-gems-${{ hashFiles('Gemfile.lock') }}
-      # Fail if Gemfile.lock does not match the Gemfile.
-      - run: bundle install
+      - run: mise run build
         env:
+          # Fail if Gemfile.lock does not match the Gemfile.
           BUNDLE_FROZEN: "true"
-      - run: bundle exec jekyll build --strict_front_matter
-        env:
           JEKYLL_ENV: production
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

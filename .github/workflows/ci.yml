@@ -43,3 +43,24 @@ jobs:
           # jekyll-github-metadata uses the GitHub API.
           JEKYLL_GITHUB_TOKEN: ${{ github.token }}
           PAGES_REPO_NWO: ${{ github.repository }}
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+
+  deploy:
+    name: Deploy to GitHub Pages
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: jekyll
+    runs-on: ubuntu-26.04
+    permissions:
+      pages: write # Deploy to GitHub Pages.
+      id-token: write # Verify that the deployment comes from this workflow.
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

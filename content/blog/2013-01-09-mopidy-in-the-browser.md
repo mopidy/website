@@ -129,9 +129,9 @@ survived the test of time and have required minimal maintenance, just as I
 hoped when implementing the APIs back in November 2012.
 
 To quickly address the above TODOs from January 2013: Usage examples can
-be found in the [Mopidy docs](https://docs.mopidy.com/en/latest/api/js/), and
+be found in the [Mopidy docs](https://docs.mopidy.com/stable/reference/js/), and
 an invitation to develop clients wasn't needed, as [a
-dozen clients](https://docs.mopidy.com/en/latest/ext/web/) was made without
+dozen clients](https://docs.mopidy.com/stable/usage/clients/#web-extensions) was made without
 it.
 
 ---

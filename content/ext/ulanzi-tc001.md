@@ -13,11 +13,11 @@ codecov = true
 
 [extra.dist]
 pypi = "mopidy-ulanzi-tc001"
-+++
- 
-Mopidy extension to display the current track on a Ulanzi TC001 smart clock and control playback from its buttons via MQTT.
 
 [extra.compat.mopidy4]
 status = "supported"
 since = "0.1.1"
 checked = 2026-12-17
++++
+ 
+Mopidy extension to display the current track on a Ulanzi TC001 smart clock and control playback from its buttons via MQTT.

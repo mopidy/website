@@ -1,19 +1,19 @@
----
++++
 title = "mopidy-ulanzi-tc001"
+
+[extra]
 type = "frontend"
+images = ["/media/ext/ulanzi-clock.jpg"]
 
-dev:
-  github = "jasonrichardsmith/mopidy-ulanzi-tc001"
-  github_actions = true
-  pep621 = true
-  codecov = true
+[extra.dev]
+github = "jasonrichardsmith/mopidy-ulanzi-tc001"
+github_actions = true
+pep621 = true
+codecov = true
 
-dist:
-  pypi = "mopidy-ulanzi-tc001"
-
-images:
-  - /media/ext/ulanzi-clock.jpg
----
+[extra.dist]
+pypi = "mopidy-ulanzi-tc001"
++++
  
 Mopidy extension to display the current track on a Ulanzi TC001 smart clock and control playback from its buttons via MQTT.
 

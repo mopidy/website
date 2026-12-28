@@ -13,8 +13,8 @@ pypi = "mopidy-radionet"
 
 [extra.compat.mopidy4]
 status = "unknown"
-note = "Mopidy 4 starts with this extension. Playing music is not confirmed."
-checked = 2026-09-16
+note = "Mopidy 4 starts with this extension if you install `requests` too, but it does not find any stations."
+checked = 2026-12-28
 +++
 
 A backend for playing radio channels from [radio.net](https://radio.net/).

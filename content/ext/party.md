@@ -12,9 +12,9 @@ github = "Lesterpig/mopidy-party"
 pypi = "mopidy-party"
 
 [extra.compat.mopidy4]
-status = "unknown"
-note = "Mopidy 4 starts with this extension. Playing music is not confirmed."
-checked = 2026-09-16
+status = "supported"
+since = "1.3.0"
+checked = 2026-12-28
 +++
 
 Minimal web client designed for collaborative music management during parties.

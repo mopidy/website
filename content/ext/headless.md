@@ -14,7 +14,7 @@ arch-aur = "mopidy-headless-git"
 [extra.compat.mopidy4]
 status = "unsupported"
 note = "Mopidy 4 does not load this extension."
-checked = 2026-09-16
+checked = 2026-12-28
 +++
 
 Frontend control volume and playlists just with scroll devices like mouse-wheel or dedicated [rotary encoders](https://github.com/avanc/rotary-encoder).

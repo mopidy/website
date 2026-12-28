@@ -15,7 +15,7 @@ arch-aur = "mopidy-cd-git"
 [extra.compat.mopidy4]
 status = "unsupported"
 note = "Mopidy 4 does not load this extension. It needs an older Python version."
-checked = 2026-09-16
+checked = 2026-12-28
 +++
 
 Backend for playing audio CDs. Track metadata is looked up via

@@ -14,8 +14,8 @@ pypi = "mopidy-pidi"
 
 [extra.compat.mopidy4]
 status = "unknown"
-note = "Not tested."
-checked = 2026-09-16
+note = "Mopidy 4 starts with this extension if you install `setuptools<81` too. The display is not confirmed to work."
+checked = 2026-12-28
 +++
 
 Frontend for displaying track info and album art using PiDi display plugins.

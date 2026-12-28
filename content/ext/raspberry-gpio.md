@@ -15,8 +15,8 @@ pypi = "mopidy-raspberry-gpio"
 
 [extra.compat.mopidy4]
 status = "unknown"
-note = "Not tested."
-checked = 2026-09-16
+note = "Mopidy 4 starts with this extension. It is not tested on a Raspberry Pi."
+checked = 2026-12-28
 +++
 
 Frontend for controlling Mopidy from GPIO signals on a Raspberry Pi.

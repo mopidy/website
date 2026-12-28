@@ -14,8 +14,8 @@ pypi = "mopidy-muse"
 
 [extra.compat.mopidy4]
 status = "unknown"
-note = "Mopidy 4 starts with this extension. Playing music is not confirmed."
-checked = 2026-09-16
+note = "Mopidy 4 starts with this extension if you install `setuptools<81` too. The web client did not show the current track in our test."
+checked = 2026-12-28
 +++
 
 A light web client with support for Snapcast volume control, track search and

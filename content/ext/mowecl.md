@@ -15,9 +15,9 @@ workflow = "test.yaml"
 pypi = "mopidy-mowecl"
 
 [extra.compat.mopidy4]
-status = "unsupported"
-note = "Mopidy 4 does not load this extension."
-checked = 2026-09-16
+status = "supported"
+since = "0.7.0"
+checked = 2026-12-28
 +++
 
 Clean and ergonomic web client for Mopidy. The library, playlists, etc are accessible from a single tree view.

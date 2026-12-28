@@ -15,8 +15,8 @@ pypi = "mopidy-webm3u"
 
 [extra.compat.mopidy4]
 status = "unknown"
-note = "Mopidy 4 starts with this extension. Playing music is not confirmed."
-checked = 2026-09-16
+note = "Install `requests` too. Playlists play, but listing the items of a playlist does not work."
+checked = 2026-12-28
 +++
 
 A backend for loading M3U playlists from an HTTP server.

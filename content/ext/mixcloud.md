@@ -12,9 +12,10 @@ github = "unusualcomputers/unusualcomputers"
 pypi = "mopidy-mixcloud"
 
 [extra.compat.mopidy4]
-status = "unknown"
-note = "Mopidy 4 starts with this extension. Playing music is not confirmed."
-checked = 2026-09-16
+status = "supported"
+since = "3.1415.9265"
+note = "Install `requests` too. Search and playback work, but browsing categories does not."
+checked = 2026-12-28
 +++
 
 A backend for playing and browsing feeds from [Mixcloud](https://mixcloud.com).

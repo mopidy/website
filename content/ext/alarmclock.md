@@ -16,7 +16,7 @@ arch-aur = "mopidy-alarmclock"
 [extra.compat.mopidy4]
 status = "unsupported"
 note = "Mopidy 4 does not load this extension."
-checked = 2026-09-16
+checked = 2026-12-28
 +++
 
 Frontend that turns Mopidy into an alarm clock, starting playback at a

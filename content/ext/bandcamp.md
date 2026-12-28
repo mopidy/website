@@ -17,10 +17,10 @@ pypi = "mopidy-bandcamp"
 arch-aur = "mopidy-bandcamp"
 
 [extra.compat.mopidy4]
-status = "unreleased"
-note = "Albums come up empty."
-links = ["https://github.com/impliedchaos/mopidy-bandcamp/issues/26"]
-checked = 2026-09-16
+status = "supported"
+since = "1.1.5"
+note = "Install `requests` too."
+checked = 2026-12-28
 +++
 
 A backend for searching, browsing, and playing the free 128kbps MP3 streams from

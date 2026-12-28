@@ -12,9 +12,10 @@ pypi = "mopidy-autoplay"
 arch-aur = "mopidy-autoplay"
 
 [extra.compat.mopidy4]
-status = "unknown"
-note = "Mopidy 4 starts with this extension. Playing music is not confirmed."
-checked = 2026-09-16
+status = "supported"
+since = "0.2.3"
+note = "Install `setuptools<81` too."
+checked = 2026-12-28
 +++
 
 Mopidy extension to automatically pick up where you left off and start playing

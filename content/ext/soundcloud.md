@@ -25,6 +25,13 @@ formula = "mopidy-soundcloud"
 [extra.oauth]
 endpoint = "https://secure.soundcloud.com/connect?client_id=93e33e327fd8a9b77becd179652272e2&scope=non-expiring&response_type=code_and_token&redirect_uri=https://www.mopidy.com/soundcloud_callback"
 origin = "https://mopidy.com"
+intro = """
+**Warning: SoundCloud authentication is broken.** SoundCloud has changed how
+apps authenticate, so the button below no longer gives you a working token.
+Tokens that worked before can also be rejected. See
+[mopidy-soundcloud#138](https://github.com/mopidy/mopidy-soundcloud/issues/138)
+for details.
+"""
 
 [extra.oauth.button]
 style = "background-color: #FF3300; color: #FFF"

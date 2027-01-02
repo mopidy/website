@@ -255,6 +255,7 @@
           {% if ext.oauth %}
             <div class="auth"{% if ext.oauth.origin %} data-origin="{{ ext.oauth.origin }}"{% endif %}>
               <h2 id="authentication">Authentication</h2>
+              {% if ext.oauth.intro %}{{ ext.oauth.intro | markdown | safe }}{% endif %}
               <p>
                 {{ page.title }} needs API access to {{ ext.service }}, to grant
                 access click the button bellow and follow the instructions.
